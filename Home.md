@@ -14,6 +14,7 @@ This document describes how to build a simple to-do list application using Larav
   ```
   curl -s "https://laravel.build/laravel-vue-todo-2021?with=mysql,redis,meilisearch,selenium" | bash
   ```
+* We're almost ready to "spin up" our Docker containers to launch this project. But, first, we should set some configuration variables. In the `.env` file enter a value for `DB_PASSWORD`. The first time the MySQL Docker container is run, it will use this value as the database's default password.
 * Navigate into the new _laravel-vue-todo-2021_ directory and use Laravel Sail to start the required Docker containers to run our project locally. In this example, Laravel Sail is acting as an alias for _docker-compose_, but it does much more than that!
   ```
   cd laravel-vue-todo-2021

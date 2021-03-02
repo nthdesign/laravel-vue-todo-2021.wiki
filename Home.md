@@ -47,3 +47,7 @@ Now would be a good time to prove to yourself that your new Laravel site is work
       });
   }
   ```
+* At this point, no changes have been made to the MySQL database. To "apply" our changes, we'll run Artisan's migrate command from the terminal:
+  ```
+  ./vendor/bin/sail artisan migrate
+  ```

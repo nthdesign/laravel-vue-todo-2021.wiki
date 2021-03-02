@@ -1,4 +1,4 @@
-This document describes how to build a simple to-do list application using Laravel 8, Vue.js 3. We'll be using Docker for development.
+This document describes how to build a simple to-do list application using Laravel 8, Vue.js 3. With the help of Laravel Sail, we'll be using Docker for development.
 
 # Pre-Requisites
 
@@ -19,4 +19,12 @@ This document describes how to build a simple to-do list application using Larav
   ```
   cd laravel-vue-todo-2021
   ./vendor/bin/sail up -d
+  ```
+
+## Is It Working?
+Now would be a good time to prove to yourself that your new Laravel site is working!
+* Open a web browser and navigate to http://localhost/. You should see the default Laravel project page.
+* You'll find that the `sail` command does many things! For instance, it makes it easy to use the CLI tools inside your running Docker containers. From the terminal, navigate to your project folder and run the following command. You should then see the MySQL CLI interface. You can type `exit` and press enter to close the MySQL CLI interface. 
+  ```
+  ./vendor/bin/sail mysql
   ```

@@ -34,3 +34,16 @@ Now would be a good time to prove to yourself that your new Laravel site is work
   ```
   ./vendor/bin/sail artisan make:model Task --migration
   ```
+* We'll add some columns by adding them to the migration for the model. In your IDE, open _database_ > _migrations_ and open the file that ends in _create_tasks_table.php_. Add the _label_, _completed_, and _dateTimeCompleted_ definitions to the `CreateTasksTable::up()` method as shown below:
+  ```
+  public function up()
+  {
+      Schema::create('tasks', function (Blueprint $table) {
+          $table->id();
+          $table->string('label');
+          $table->boolean('completed')->default(false);
+          $table->timestamp('dateTimeCompleted')->nullable();
+          $table->timestamps();
+      });
+  }
+  ```

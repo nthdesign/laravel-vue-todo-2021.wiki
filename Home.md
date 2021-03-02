@@ -28,3 +28,9 @@ Now would be a good time to prove to yourself that your new Laravel site is work
   ```
   ./vendor/bin/sail mysql
   ```
+
+# Generate Data Models
+* Use Artisan to generate a model to hold our to-do list tasks.
+  ```
+  ./vendor/bin/sail artisan make:model Task --migration
+  ```

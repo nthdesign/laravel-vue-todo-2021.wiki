@@ -51,3 +51,18 @@ Now would be a good time to prove to yourself that your new Laravel site is work
   ```
   ./vendor/bin/sail artisan migrate
   ```
+
+# Generate HTTP Controllers
+* Use Artisan to generate a TaskController for us.
+  ```
+  ./vendor/bin/sail artisan make:controller TaskController --resource
+  ```
+* Add the following routes to _routes_ > _api.php_. Make sure to alias the _App\Http\Controllers\TaskController_ with a _use_ statement at the top of the file.
+  ```php
+  Route::get('/tasks', [TaskController::class, 'index']);
+  Route::prefix('/task')->group( function() {
+      Route::post('/store', [TaskController::class, 'store']);
+      Route::put('/{id}', [TaskController::class, 'update']);
+      Route::delete('/{id}', [TaskController::class, 'destroy']);
+  });
+  ```

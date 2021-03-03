@@ -15,7 +15,7 @@ This document describes how to build a simple to-do list application using Larav
   curl -s "https://laravel.build/laravel-vue-todo-2021?with=mysql,redis,meilisearch,selenium" | bash
   ```
 * We're almost ready to "spin up" our Docker containers to launch this project. But, first, we should set some configuration variables. In the `.env` file enter a value for `DB_PASSWORD`. The first time the MySQL Docker container is run, it will use this value as the database's default password.
-* Navigate into the new _laravel-vue-todo-2021_ directory and use Laravel Sail to start the required Docker containers to run our project locally. In this example, Laravel Sail is acting as an alias for _docker-compose_, but it does much more than that!
+* Navigate into the new `laravel-vue-todo-2021` directory and use Laravel Sail to start the required Docker containers to run our project locally. In this example, Laravel Sail is acting as an alias for _docker-compose_, but it does much more than that!
   ```
   cd laravel-vue-todo-2021
   ./vendor/bin/sail up -d
@@ -34,7 +34,7 @@ Now would be a good time to prove to yourself that your new Laravel site is work
   ```
   ./vendor/bin/sail artisan make:model Task --migration
   ```
-* We'll add some columns by adding them to the migration for the model. In your IDE, open _database_ > _migrations_ and open the file that ends in _create_tasks_table.php_. Add the _label_, _completed_, and _dateTimeCompleted_ definitions to the `CreateTasksTable::up()` method as shown below:
+* We'll add some columns by adding them to the migration for the model. In your IDE, open `database/migrations` and open the file that ends in `create_tasks_table.php`. Add the _label_, _completed_, and _dateTimeCompleted_ definitions to the `CreateTasksTable::up()` method as shown below:
   ```php
   public function up()
   {
@@ -57,7 +57,7 @@ Now would be a good time to prove to yourself that your new Laravel site is work
   ```
   ./vendor/bin/sail artisan make:controller TaskController --resource
   ```
-* Add the following routes to _routes_ > _api.php_. Make sure to alias the _App\Http\Controllers\TaskController_ with a _use_ statement at the top of the file.
+* Add the following routes to `routes/api.php`. Make sure to alias the `App\Http\Controllers\TaskController` with a `use` statement at the top of the file.
   ```php
   Route::get('/tasks', [TaskController::class, 'index']);
   Route::prefix('/task')->group( function() {

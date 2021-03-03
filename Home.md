@@ -1,6 +1,4 @@
-This document describes how to build a simple to-do list application using Laravel 8, Vue.js 3. With the help of Laravel Sail, we'll be using Docker for development. The steps here are based on the **Todo List App with Laravel and Vue.js** Youtube tutorial by Scrypster.
-
-<iframe width="560" height="315" src="https://www.youtube.com/embed/UHSipe7pSac" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+This document describes how to build a simple to-do list application using Laravel 8, Vue.js 3. With the help of Laravel Sail, we'll be using Docker for development. The steps here are based on the **Todo List App with Laravel and Vue.js** Youtube tutorial by Scrypster. https://youtu.be/UHSipe7pSac
 
 # Pre-Requisites
 

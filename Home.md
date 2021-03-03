@@ -66,3 +66,56 @@ Now would be a good time to prove to yourself that your new Laravel site is work
       Route::delete('/{id}', [TaskController::class, 'destroy']);
   });
   ```
+* We'll need to implement several of the methods in `app/Http/Controllers/TaskController.php`.
+  * At the top of the file, add the following two namespace aliases:
+    ```php
+    use App\Models\Task;
+    use Illuminate\Support\Carbon;
+    ````
+  * Implement the `index()` method:
+    ```php
+    public function index()
+    {
+        return Task::orderBy('created_at', 'DESC')->get();
+    }
+    ```
+  * Implement the `store()` method:
+    ```php
+    public function store(Request $request)
+    {
+        $newTask = new Task;
+        $newTask->label = $request->task['label'];
+        $newTask->save();
+
+        return $newTask;
+    }
+    ```
+  * Implement the `update()` method:
+    ```php
+    public function update(Request $request, $id)
+    {
+        $existingTask = Task::find($id);
+        if ($existingTask) {
+            $existingTask->completed = $request->task['completed'] ? true : false;
+            $existingTask->dateTimeCompleted = $request->task['completed'] ? Carbon::now() : null;
+            $existingTask->save();
+            return $existingTask;
+        }
+
+        return "Task not found.";
+    }
+    ```
+  * Implement the `destroy()` method:
+    ```php
+    public function destroy($id)
+    {
+        $existingTask = Task::find($id);
+
+        if ($existingTask) {
+            $existingTask->delete();
+            return "Task successfully deleted.";
+        }
+
+        return "Task not found.";
+    }
+    ```

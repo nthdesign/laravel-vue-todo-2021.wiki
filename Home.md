@@ -53,18 +53,13 @@ Now would be a good time to prove to yourself that your new Laravel site is work
   ```
 
 # Generate HTTP Controllers
-* Use Artisan to generate a TaskController for us.
+* Use Artisan to generate a TaskController for us. Notice that we are passing the `--api` argument. When our TaskController is created, it will include only those methods which pertain to an API, namely `index()`, `store()`, `show()`, `update()`, and `delete()`. https://laravel.com/docs/8.x/controllers#api-resource-routes
   ```
-  ./vendor/bin/sail artisan make:controller TaskController --resource
+  ./vendor/bin/sail artisan make:controller TaskController --api
   ```
-* Add the following routes to `routes/api.php`. Make sure to alias the `App\Http\Controllers\TaskController` with a `use` statement at the top of the file.
+* Add the following route definition to `routes/api.php`. Make sure to alias the `App\Http\Controllers\TaskController` with a `use` statement at the top of the file. The apiResource method shown below will define the following routes automatically: `/tasks (get)`, `/tasks/{$id} (get)`, `/tasks (post)`, `/tasks/{$id} (delete)`, and `/tasks/{$id} (put)`.
   ```php
-  Route::get('/tasks', [TaskController::class, 'index']);
-  Route::prefix('/task')->group( function() {
-      Route::post('/store', [TaskController::class, 'store']);
-      Route::put('/{id}', [TaskController::class, 'update']);
-      Route::delete('/{id}', [TaskController::class, 'destroy']);
-  });
+  Route::apiResource('tasks', TaskController::class);
   ```
 * We'll need to implement several of the methods in `app/Http/Controllers/TaskController.php`.
   * At the top of the file, add the following two namespace aliases:

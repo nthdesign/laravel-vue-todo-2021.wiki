@@ -7,3 +7,19 @@
   ```bash
   ./vendor/bin/sail npm install vue
   ```
+
+# Add app.vue
+* Create the `/resources/js/vue/` directory.
+* Create `/resources/js/vue/app.vue`:
+  ```
+  <template>
+    <div>
+      Hello!
+    </div>
+  </template>
+
+  <script>
+    export default {
+    }
+  </script>
+  ```

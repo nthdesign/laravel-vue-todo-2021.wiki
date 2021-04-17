@@ -26,4 +26,5 @@
 * Add the following to `/resources/js/app.js`:
   ```
   import Vue from 'vue'
+  import App from './vue/app'
   ```

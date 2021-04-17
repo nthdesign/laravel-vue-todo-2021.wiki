@@ -55,3 +55,7 @@
     <script src="{{ mix('js/app.js') }}"></script>
   </html>
   ```
+* We want to do npm "hot reloads," so we'll need to do the following:
+  ```
+  ./vendor/bin/sail npm run hot
+  ```

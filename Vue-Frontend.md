@@ -1,4 +1,7 @@
 # Install Vue 
+
+There is a fantastic related tutorial here: https://dev.to/37shadesofgrey/setting-up-vue-in-laravel-8-580m
+
 * Run npm install.
   ```bash
   ./vendor/bin/sail npm install
@@ -6,6 +9,7 @@
 * Install Vue via npm.
   ```bash
   ./vendor/bin/sail npm install vue
+  ./vendor/bin/sail npm install vue-template-compiler vue-loader --save-dev
   ```
 
 # Add app.vue

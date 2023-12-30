@@ -1,6 +1,6 @@
 # Fortify
 
-We'll use Laravel Fortify to implement backend authentication features like login, registration, password reset, and email verification. Documentation for Fortify can be found here: https://laravel.com/docs/8.x/fortify#what-is-fortify.
+We'll use Laravel Fortify to implement backend authentication features like login, registration, password reset, and email verification. Documentation for Fortify can be found here: https://laravel.com/docs/10.x/fortify.
 
 * Install Fortify using Composer.
   ```bash

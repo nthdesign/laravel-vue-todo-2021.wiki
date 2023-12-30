@@ -3,9 +3,11 @@
 From the documentation:
 > Laravel Sanctum provides a featherweight authentication system for SPAs (single page applications), mobile applications, and simple, token based APIs. Sanctum allows each user of your application to generate multiple API tokens for their account. These tokens may be granted abilities / scopes which specify which actions the tokens are allowed to perform.
 
-Additional documentation may be found here: https://laravel.com/docs/8.x/sanctum
+Additional documentation may be found here: https://laravel.com/docs/10.x/sanctum
 
 The best Sanctum tutorial I've found is: https://blog.codecourse.com/setting-up-laravel-sanctum-airlock-for-spa-authentication-with-vue/
+
+New versions of Laravel (confirmed for v10+) come with Sanctum pre-installed. If you are using one of these versions of Laravel, you can skip the following three bullets and go directly to the API middleware step.
 
 * Install Laravel Sanctum using Composer.
   ```bash
@@ -19,15 +21,15 @@ The best Sanctum tutorial I've found is: https://blog.codecourse.com/setting-up-
   ```bash
   ./vendor/bin/sail php artisan migrate
   ```
-* Add the _EnsureFrontendRequestsAreStateful_ middleware to `app/Http/Kernel.php` to ensure that requests made to our API can make use of session cookies.
-  ```php
-  protected $middlewareGroups = [
-      'api' => [
-          EnsureFrontendRequestsAreStateful::class,
-          'throttle:api',
+  * Add the _EnsureFrontendRequestsAreStateful_ middleware to `app/Http/Kernel.php` to ensure that requests made to our API can make use of session cookies.
+    ```php
+    protected $middlewareGroups = [
+        'api' => [
+          \Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful::class,
+          \Illuminate\Routing\Middleware\ThrottleRequests::class.':api',
           \Illuminate\Routing\Middleware\SubstituteBindings::class,
-      ],
-  ];
+        ],
+    ];
   ```
 * Open the `.env` file and add the SANCTUM_STATEFUL_DOMAINS environment variable, which should be set to a comma-separated list of domains from which we'll accept authentication requests.
 ```bash
